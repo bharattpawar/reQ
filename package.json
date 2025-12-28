@@ -1,0 +1,61 @@
+{
+    "name": "req-ai-assistant",
+    "displayName": "reQ - AI Coding Assistant",
+    "description": "AI-powered coding assistant with intelligent code generation, file operations, and multi-chat support",
+    "version": "2.0.1",
+    "publisher": "bharattpawar",
+    "icon": "media/logo.jpg",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/umeshmehra1010-cloud/reQ"
+    },
+    "engines": {
+        "vscode": "^1.107.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "main": "./src/core/main.js",
+    "activationEvents": [
+        "onView:req.sidebarWebView"
+    ],
+    "contributes": {
+        "viewsContainers": {
+            "activitybar": [
+                {
+                    "id": "req-sidebar",
+                    "title": "reQ",
+                    "icon": "media/logo.jpg"
+                }
+            ]
+        },
+        "views": {
+            "req-sidebar": [
+                {
+                    "type": "webview",
+                    "id": "req.sidebarWebView",
+                    "name": "Your Personal AI Code Assistant",
+                    "icon": "media/logo.jpg"
+                }
+            ]
+        }
+    },
+    "scripts": {
+        "lint": "eslint .",
+        "pretest": "npm run lint",
+        "test": "vscode-test"
+    },
+    "dependencies": {
+        "@google/genai": "^0.4.0",
+        "marked": "^11.1.1",
+        "node-fetch": "^2.7.0"
+    },
+    "devDependencies": {
+        "@types/mocha": "^10.0.10",
+        "@types/node": "22.x",
+        "@types/vscode": "^1.107.0",
+        "@vscode/test-cli": "^0.0.12",
+        "@vscode/test-electron": "^2.5.2",
+        "eslint": "^9.39.1"
+    }
+}
